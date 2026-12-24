@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPACECHAI — A Little Space. A Lot of Wonder.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-inner">
+      <div class="nav-group nav-left">
+        <a href="#home" class="nav-link">HOME</a>
+        <a href="#discovery" class="nav-link">TODAY'S DISCOVERY</a>
+      </div>
+      <a href="#home" class="brand-logo" aria-label="SpaceChai Home">SPACECHAI ☕</a>
+      <div class="nav-group nav-right">
+        <a href="#how-it-works" class="nav-link">HOW IT WORKS</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#subscribe" class="nav-link nav-cta-link">GET SPACECHAI</a>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#home" class="nav-link">HOME</a>
+      <a href="#discovery" class="nav-link">TODAY'S DISCOVERY</a>
+      <a href="#how-it-works" class="nav-link">HOW IT WORKS</a>
+      <a href="#about" class="nav-link">ABOUT</a>
+      <a href="#subscribe" class="nav-link">SUBSCRIBE</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-content">
+      <span class="eyebrow">A LITTLE SPACE. A LOT OF WONDER.</span>
+      <h1 class="hero-title">YOUR DAILY CHAI BREAK, SERVED WITH THE UNIVERSE.</h1>
+      <p class="hero-subtitle">
+        Take a little break from the ordinary. Discover breathtaking corners of the cosmos with NASA's Astronomy Picture of the Day, delivered straight to your inbox.
+      </p>
+      <div class="hero-actions">
+        <a href="#discovery" class="cta-btn"><span>EXPLORE THE UNIVERSE</span><span class="arrow">&gt;</span></a>
+        <a href="#subscribe" class="cta-btn cta-primary"><span>SUBSCRIBE FOR FREE</span><span class="arrow">&gt;</span></a>
+      </div>
+    </div>
+
+    <!-- Quick Action Bar -->
+    <div class="booking-bar">
+      <a href="#discovery" class="booking-field"><span>TODAY'S DISCOVERY</span><span class="chevron">⌄</span></a>
+      <a href="#how-it-works" class="booking-field"><span>3 SIMPLE STEPS</span><span class="chevron">⌄</span></a>
+      <a href="#why" class="booking-field"><span>DAILY APOD</span><span class="chevron">⌄</span></a>
+      <a href="#about" class="booking-field"><span>ABOUT SPACECHAI</span><span class="chevron">⌄</span></a>
+      <a href="#subscribe" class="booking-submit"><span>GET YOUR DAILY SPACECHAI</span><span class="chevron">&gt;</span></a>
+    </div>
+  </section>
+
+  <!-- How It Works (3 Cards with Planet Orbs) -->
+  <section class="section adventures-section" id="how-it-works">
+    <div class="section-header">
+      <div class="diamond-bg"></div>
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2 class="section-title">YOUR UNIVERSE, IN THREE SIMPLE STEPS.</h2>
+    </div>
+
+    <div class="adventures-grid">
+      <article class="adventure-card">
+        <div class="planet-orb orb-moon"></div>
+        <div class="card-media card-media-moon">
+          <div class="card-overlay"></div>
+          <div class="card-caption">
+            <span class="card-planet">STEP 01</span>
+            <h3 class="card-title">SUBSCRIBE</h3>
+            <p class="card-desc">Enter your name and email address. That's it.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="adventure-card">
+        <div class="planet-orb orb-neptune"></div>
+        <div class="card-media card-media-neptune">
+          <div class="card-overlay"></div>
+          <div class="card-caption">
+            <span class="card-planet">STEP 02</span>
+            <h3 class="card-title">WE DISCOVER</h3>
+            <p class="card-desc">NASA's Astronomy Picture of the Day brings a new cosmic discovery.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="adventure-card">
+        <div class="planet-orb orb-mars"></div>
+        <div class="card-media card-media-mars">
+          <div class="card-overlay"></div>
+          <div class="card-caption">
+            <span class="card-planet">STEP 03</span>
+            <h3 class="card-title">DELIVERED TO YOU</h3>
+            <p class="card-desc">Receive fascinating space imagery and explanations directly in your inbox.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Today's Cosmic Discovery (Split Showcase) -->
+  <section class="section biosuit-section" id="discovery">
+    <div class="biosuit-container">
+      <div class="biosuit-visual">
+        <div class="astronaut-glow"></div>
+        <img
+          src="https://images-assets.nasa.gov/image/PIA23645/PIA23645~medium.jpg"
+          alt="NGC 3324: Cosmic Cliffs of the Carina Nebula"
+          class="biosuit-img"
+        />
+      </div>
+      <div class="biosuit-info">
+        <span class="eyebrow">TODAY'S COSMIC DISCOVERY • SAMPLE PREVIEW</span>
+        <div class="biosuit-title-row">
+          <h2 class="section-title-left">CARINA NEBULA</h2>
+          <span class="upgrade-price">MEDIA: IMAGE</span>
+        </div>
+        <div class="thin-divider"></div>
+        <p class="body-copy">
+          A little something extraordinary from the universe. What looks like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region in the Carina Nebula.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value">SAMPLE</span>
+            <span class="stat-label">EDITION</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">NASA</span>
+            <span class="stat-label">APOD ARCHIVE</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">DAILY</span>
+            <span class="stat-label">DISPATCH</span>
+          </div>
+        </div>
+
+        <a
+          href="https://apod.nasa.gov/apod/astropix.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-btn"
+        >
+          <span>VIEW OFFICIAL NASA APOD</span>
+          <span class="arrow">&gt;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscription Form Section -->
+  <section class="section subscribe-section" id="subscribe">
+    <div class="section-header">
+      <div class="diamond-bg"></div>
+      <span class="eyebrow">SUBSCRIBE FOR FREE</span>
+      <h2 class="section-title">YOUR NEXT FAVOURITE DISCOVERY IS JUST AN EMAIL AWAY.</h2>
+      <p class="section-subcopy">One incredible space discovery every day. No complicated setup. Just pure cosmic curiosity.</p>
+    </div>
+
+    <div class="subscribe-box">
+      <form class="subscribe-form" id="subscribe-form" novalidate>
+        <input type="hidden" id="source-field" name="Source" value="Website" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="full-name" class="form-label">FULL NAME</label>
+            <input type="text" id="full-name" name="Full Name" class="form-input" placeholder="e.g. Kalpana Chawla" required autocomplete="name" />
+            <span class="field-error" id="name-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email-address" class="form-label">EMAIL ADDRESS</label>
+            <input type="email" id="email-address" name="Email Address" class="form-input" placeholder="you@example.com" required autocomplete="email" />
+            <span class="field-error" id="email-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label" for="consent-checkbox">
+            <input type="checkbox" id="consent-checkbox" name="Consent" required />
+            <span>I agree to receive daily NASA Astronomy Picture of the Day emails. I understand that I can unsubscribe anytime.</span>
+          </label>
+          <span class="field-error" id="consent-error" role="alert"></span>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <span class="btn-text">Subscribe to SpaceChai ☕🚀</span>
+          <span class="btn-loader" aria-hidden="true"></span>
+        </button>
+
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- About SpaceChai -->
+  <section class="section fleet-section" id="about">
+    <div class="fleet-grid">
+      <div class="fleet-collage">
+        <div class="collage-item collage-tall-1"></div>
+        <div class="collage-item collage-tall-2"></div>
+        <div class="collage-item collage-bottom-1"></div>
+        <div class="collage-item collage-wide"></div>
+      </div>
+      <div class="fleet-info">
+        <span class="eyebrow">ABOUT SPACECHAI</span>
+        <h2 class="section-title-left">CURIOSITY DESERVES A LITTLE SPACE.</h2>
+        <div class="thin-divider"></div>
+        <p class="body-copy">
+          SpaceChai was created around a simple idea: curiosity deserves a little space in our everyday lives. The universe is full of extraordinary discoveries, and you shouldn't need to search for them every day. SpaceChai brings one fascinating piece of the cosmos to your inbox, making every day a little more interesting.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why SpaceChai? (4-Column Grid) -->
+  <section class="section plan-section" id="why">
+    <div class="section-header">
+      <div class="diamond-bg"></div>
+      <span class="eyebrow">THE EXPERIENCE</span>
+      <h2 class="section-title">WHY MAKE SPACECHAI PART OF YOUR DAY?</h2>
+    </div>
+
+    <div class="plan-grid">
+      <div class="plan-col">
+        <h3 class="plan-heading">DAILY DISCOVERY</h3>
+        <p class="plan-copy">A fresh astronomy discovery every day.</p>
+      </div>
+      <div class="plan-col">
+        <h3 class="plan-heading">NASA IMAGERY</h3>
+        <p class="plan-copy">Explore fascinating pictures from NASA's APOD collection.</p>
+      </div>
+      <div class="plan-col">
+        <h3 class="plan-heading">LEARN SOMETHING NEW</h3>
+        <p class="plan-copy">Understand the science and stories behind extraordinary cosmic phenomena.</p>
+      </div>
+      <div class="plan-col">
+        <h3 class="plan-heading">COMPLETELY FREE</h3>
+        <p class="plan-copy">Enjoy your daily space discovery without a subscription fee.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-moon"></div>
+    <div class="footer-content">
+      <div class="brand-logo footer-logo">SPACECHAI ☕</div>
+      <p class="footer-tagline">A Little Space. A Lot of Wonder.</p>
+      <div class="footer-links">
+        <a href="#home" class="nav-link">HOME</a>
+        <a href="#discovery" class="nav-link">TODAY'S DISCOVERY</a>
+        <a href="#how-it-works" class="nav-link">HOW IT WORKS</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#subscribe" class="nav-link">SUBSCRIBE</a>
+        <a href="https://apod.nasa.gov/apod/astropix.html" target="_blank" rel="noopener noreferrer" class="nav-link">NASA APOD ↗</a>
+        <a href="#subscribe" id="unsubscribe-placeholder" class="nav-link">UNSUBSCRIBE</a>
+      </div>
+      <p class="attribution-note">
+        Astronomy imagery and information are sourced from NASA's Astronomy Picture of the Day. SpaceChai is an independent project and is not affiliated with or endorsed by NASA.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
