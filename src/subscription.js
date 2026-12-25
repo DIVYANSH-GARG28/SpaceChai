@@ -5,14 +5,14 @@
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function getWebhookUrl() {
+export function getWebhookUrl(form) {
   if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_N8N_WEBHOOK_URL) {
     return String(import.meta.env.VITE_N8N_WEBHOOK_URL).trim();
   }
   if (typeof window !== 'undefined' && window.__ENV__ && window.__ENV__.VITE_N8N_WEBHOOK_URL) {
     return String(window.__ENV__.VITE_N8N_WEBHOOK_URL).trim();
   }
-  return '';
+  return form?.action || '';
 }
 
 export function validateSubscription({ fullName, email, consent }) {
@@ -39,7 +39,7 @@ export function buildSubscriptionPayload({ fullName, email, consent, source = 'W
   return {
     'Full Name': fullName.trim(),
     'Email Address': email.trim(),
-    Consent: Boolean(consent),
+    Consent: consent ? 'Yes' : 'No',
     Source: source || 'Website',
     submittedAt: new Date().toISOString(),
     formMode: 'subscribe',
@@ -98,7 +98,7 @@ export function initSubscriptionForm() {
       return;
     }
 
-    const webhookUrl = getWebhookUrl();
+    const webhookUrl = getWebhookUrl(form);
     if (!webhookUrl) {
       statusEl.className = 'form-status info';
       statusEl.textContent =
