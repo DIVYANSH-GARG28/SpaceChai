@@ -4,6 +4,11 @@
 
 SpaceChai is a free daily NASA Astronomy Picture of the Day (APOD) newsletter. Subscribers receive one cosmic discovery, with imagery and a short explanation, in their inbox.
 
+<p align="center">
+  <img src="https://images-assets.nasa.gov/image/PIA23645/PIA23645~medium.jpg" alt="NASA's Cosmic Cliffs in the Carina Nebula, featured on the SpaceChai landing page" width="100%" />
+</p>
+<p align="center"><em>A featured cosmic discovery from the SpaceChai landing page · NASA APOD preview</em></p>
+
 ## Site features
 
 - Responsive landing page with a sample NASA APOD discovery.
