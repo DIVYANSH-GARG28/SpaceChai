@@ -43,7 +43,9 @@ Example unsubscribe payload:
 }
 ```
 
-Each form's HTML `action` is its default endpoint. The matching `VITE_N8N_*_WEBHOOK_URL` value or `window.__ENV__` setting can override that default. `.env.example` lists the current URLs; a plain static host does not load `.env` by itself, so configure these values through the build or host setup if those overrides are needed. No n8n workflow export is included yet.
+Each form's HTML `action` is its default endpoint. The matching `VITE_N8N_*_WEBHOOK_URL` value or `window.__ENV__` setting can override that default. `.env.example` lists the current URLs; a plain static host does not load `.env` by itself, so configure these values through the build or host setup if those overrides are needed.
+
+`spacechai-n8n-workflow.json` is the n8n workflow export for subscription, unsubscribe, and the scheduled newsletter. It is exported inactive and has no pinned execution samples. After importing it, select your Google Sheets and Gmail credentials in n8n, check the sheet columns and schedule, and activate the workflow when ready.
 
 The browser reports success only when the webhook responds with a successful HTTP status. Make sure the n8n workflow is active and allows requests from the website origin. The current `/webhook-test/` endpoints may require the corresponding workflow to be listening in test mode.
 
@@ -55,6 +57,7 @@ The browser reports success only when the webhook responds with a successful HTT
 - `src/main.js` — landing page navigation and initialization.
 - `src/subscription.js` — subscription validation, payload, and webhook request.
 - `src/unsubscribe.js` — unsubscribe validation, payload, and webhook request.
+- `spacechai-n8n-workflow.json` — n8n workflow export.
 - `.env.example` — optional webhook URL overrides.
 
 ## Attribution

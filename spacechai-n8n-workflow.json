@@ -1,0 +1,990 @@
+{
+  "name": "SpaceChai Newsletter Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cbc60241-9b38-4d0c-8593-c816aad3da64",
+              "name": "subscriber_id",
+              "value": "={{ $execution.id + '-' + $itemIndex + '-' + Date.now() }}",
+              "type": "string"
+            },
+            {
+              "id": "736c1dc3-2156-4ba6-995e-12250d3e15e7",
+              "name": "Status",
+              "value": "Active",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b7780774-ad65-46d8-9d07-a9af8dc4008d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug",
+          "mode": "list",
+          "cachedResultName": "Cosmic_Daily_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "full_name": "={{ $('Edit Fields').item.json.body['Full Name'] }}",
+            "email": "={{ $('Edit Fields').item.json.body['Email Address'] }}",
+            "consent": "={{ $('Edit Fields').item.json.body.Consent }}",
+            "source": "={{ $('Edit Fields').item.json.body.Source }}",
+            "submitted_at": "={{ $('Edit Fields').item.json.body.submittedAt }}",
+            "status": "={{ $('Edit Fields').item.json.Status }}",
+            "subscriber_id": "={{ $('Edit Fields').item.json.subscriber_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "subscriber_id",
+              "displayName": "subscriber_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "consent",
+              "displayName": "consent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submitted_at",
+              "displayName": "submitted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_email_sent",
+              "displayName": "last_email_sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        -32
+      ],
+      "id": "a431a700-be96-47b6-bd6a-6f484497696f",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2g1WLYu4IDeRmNP2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 21
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -288,
+        368
+      ],
+      "id": "8ba1a65f-f56b-477c-a1bc-b94283eb4b1e",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        208
+      ],
+      "id": "b318b982-10e7-4ea1-b998-cf4c6ac6f064",
+      "name": "When clicking â€˜Execute workflowâ€™"
+    },
+    {
+      "parameters": {
+        "url": "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        48,
+        336
+      ],
+      "id": "2a96cc36-9722-441f-a13f-d94ac376e97c",
+      "name": "HTTP Request",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug",
+          "mode": "list",
+          "cachedResultName": "Cosmic_Daily_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "Active"
+            },
+            {
+              "lookupColumn": "consent",
+              "lookupValue": "Yes"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        192
+      ],
+      "id": "634dc34a-e3d5-47a7-90d2-8ad85471a889",
+      "name": "Get row(s) in sheet",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2g1WLYu4IDeRmNP2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ 'ðŸŒŒ SpaceChai Daily â€“ ' + $json.title }}",
+        "message": "=\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"x-apple-disable-message-reformatting\">\n  <title>SpaceChai - Daily Cosmic Discovery</title>\n</head>\n\n<body style=\"margin:0; padding:0; background-color:#0b0c17; font-family:Arial,Helvetica,sans-serif; color:#f4f5f7;\">\n\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n  style=\"background-color:#0b0c17; padding:24px 10px;\">\n  <tr>\n    <td align=\"center\">\n\n      <!-- MAIN CONTAINER -->\n      <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n        style=\"max-width:640px; background-color:#111322; border:1px solid #26293d;\">\n\n        <!-- HEADER -->\n        <tr>\n          <td align=\"center\" style=\"padding:30px 24px 26px; background-color:#0b0c17; border-bottom:1px solid #26293d;\">\n\n            <p style=\"margin:0 0 12px; color:#9aa0b4; font-size:10px; letter-spacing:3px; text-transform:uppercase;\">\n              YOUR DAILY COSMIC LETTER\n            </p>\n\n            <h1 style=\"margin:0; color:#f4f5f7; font-size:27px; line-height:1.3; letter-spacing:5px; font-weight:700;\">\n              SPACECHAI <span style=\"color:#d6a45b;\">â˜•</span>\n            </h1>\n\n            <p style=\"margin:9px 0 0; color:#d6a45b; font-size:10px; letter-spacing:2px; text-transform:uppercase;\">\n              A LITTLE SPACE. A LOT OF WONDER.\n            </p>\n\n          </td>\n        </tr>\n\n        <!-- INTRO -->\n        <tr>\n          <td style=\"padding:34px 30px 24px;\">\n\n            <p style=\"margin:0 0 12px; color:#d6a45b; font-size:10px; letter-spacing:2.5px; text-transform:uppercase;\">\n              âœ¦ A NOTE FROM THE UNIVERSE\n            </p>\n\n            <h2 style=\"margin:0 0 14px; color:#f4f5f7; font-size:25px; line-height:1.35; font-weight:600;\">\n              Hey {{ $json.full_name || \"Space Explorer\" }},\n              <br>\n              the cosmos has something for you.\n            </h2>\n\n            <p style=\"margin:0; color:#a5aabd; font-size:14px; line-height:1.8;\">\n              Take a little break from the everyday. Grab your favourite chai and explore something extraordinary beyond our planet.\n            </p>\n\n          </td>\n        </tr>\n\n        <!-- DATE BAR -->\n        <tr>\n          <td style=\"padding:0 30px 26px;\">\n            <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n              style=\"border-top:1px solid #303248; border-bottom:1px solid #303248;\">\n              <tr>\n                <td style=\"padding:13px 0; color:#9aa0b4; font-size:10px; letter-spacing:2px; text-transform:uppercase;\">\n                  TODAY'S DISCOVERY\n                </td>\n                <td align=\"right\" style=\"padding:13px 0; color:#d6a45b; font-size:12px; font-weight:bold; white-space:nowrap;\">\n                  {{ $json.date }}\n                </td>\n              </tr>\n            </table>\n          </td>\n        </tr>\n\n        <!-- FEATURE CARD -->\n        <tr>\n          <td style=\"padding:0 20px;\">\n\n            <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n              style=\"background-color:#171a2d; border:1px solid #303248;\">\n\n              <!-- FEATURE HEADING -->\n              <tr>\n                <td style=\"padding:25px 24px 20px;\">\n\n                  <p style=\"margin:0 0 11px; color:#d6a45b; font-size:10px; letter-spacing:2.5px; text-transform:uppercase;\">\n                    âœ¦ THE COSMIC SPOTLIGHT\n                  </p>\n\n                  <h2 style=\"margin:0; color:#f4f5f7; font-size:23px; line-height:1.4; font-weight:600;\">\n                    {{ $json.title }}\n                  </h2>\n\n                </td>\n              </tr>\n\n              <!-- IMAGE -->\n              <tr>\n                <td align=\"center\" style=\"padding:0 16px;\">\n\n                  <img\n                    src=\"{{ $json.hdurl }}\"\n                    alt=\"{{ $json.alt }}\"\n                    width=\"540\"\n                    style=\"display:block; width:100%; max-width:540px; height:auto; border:0;\"\n                  >\n\n                </td>\n              </tr>\n\n              <!-- IMAGE CAPTION -->\n              <tr>\n                <td style=\"padding:14px 24px 22px;\">\n\n                  <p style=\"margin:0; color:#9aa0b4; font-size:12px; line-height:1.7;\">\n                    {{ $json.alt }}\n                  </p>\n\n                </td>\n              </tr>\n\n            </table>\n\n          </td>\n        </tr>\n\n        <!-- EXPLANATION -->\n        <tr>\n          <td style=\"padding:32px 30px 12px;\">\n\n            <p style=\"margin:0 0 10px; color:#d6a45b; font-size:10px; letter-spacing:2.5px; text-transform:uppercase;\">\n              BEYOND THE PICTURE\n            </p>\n\n            <h2 style=\"margin:0 0 16px; color:#f4f5f7; font-size:21px; line-height:1.4; font-weight:600;\">\n              A little science. A lot of wonder.\n            </h2>\n\n            <div style=\"color:#b0b5c5; font-size:14px; line-height:1.85; overflow-wrap:break-word;\">\n              {{ $json.explanation }}\n            </div>\n\n          </td>\n        </tr>\n\n        <!-- CTA -->\n        <tr>\n          <td align=\"center\" style=\"padding:28px 24px 38px;\">\n\n            <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n              <tr>\n                <td align=\"center\" style=\"border:1px solid #d6a45b; background-color:#171a2d;\">\n                  <a href=\"{{ $json.url }}\"\n                    style=\"display:inline-block; padding:15px 25px; color:#e4bd7d; text-decoration:none; font-size:11px; letter-spacing:1.5px; font-weight:bold; text-transform:uppercase;\">\n                    EXPLORE THE FULL DISCOVERY &nbsp; â†’\n                  </a>\n                </td>\n              </tr>\n            </table>\n\n          </td>\n        </tr>\n\n        <!-- CLOSING -->\n        <tr>\n          <td align=\"center\"\n            style=\"padding:28px 25px; background-color:#0e101d; border-top:1px solid #26293d; border-bottom:1px solid #26293d;\">\n\n            <p style=\"margin:0 0 12px; color:#d6a45b; font-size:20px;\">\n              â˜¾ &nbsp; âœ¦ &nbsp; â˜¼\n            </p>\n\n            <h3 style=\"margin:0 0 10px; color:#f4f5f7; font-size:18px; font-weight:normal; letter-spacing:0.5px;\">\n              Until the next orbit...\n            </h3>\n\n            <p style=\"margin:0; color:#9aa0b4; font-size:13px; line-height:1.8;\">\n              We hope today's little escape made your day a little more extraordinary.\n            </p>\n\n            <p style=\"margin:17px 0 0; color:#d6a45b; font-size:12px; letter-spacing:2.5px; font-weight:bold;\">\n              TEAM SPACECHAI â˜•\n            </p>\n\n          </td>\n        </tr>\n\n        <!-- FOOTER -->\n        <tr>\n          <td align=\"center\" style=\"padding:25px 22px; background-color:#0b0c17;\">\n\n            <p style=\"margin:0 0 12px; color:#d6a45b; font-size:10px; letter-spacing:2.5px; font-weight:bold;\">\n              KEEP LOOKING UP. âœ¨\n            </p>\n\n            <p style=\"margin:0; color:#858ba1; font-size:10px; line-height:1.9;\">\n              You're receiving this because you subscribed to SpaceChai.\n              <br>\n              SpaceChai is an independent project and is not affiliated with NASA.\n              <br>\n              A Little Space. A Lot of Wonder.\n            </p>\n\n          </td>\n        </tr>\n\n      </table>\n      <!-- END MAIN CONTAINER -->\n\n    </td>\n  </tr>\n</table>\n\n</body>\n</html>\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        576,
+        240
+      ],
+      "id": "5abb2a20-481e-4618-855d-9d1286ec0f12",
+      "name": "Send a message",
+      "webhookId": "6a416aa4-0b80-4627-9f09-343c3fecbc49",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8F72VwLBCFPV6QE2",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dd108bf3-6b97-411e-8452-85b83ddbc32d",
+              "name": "avc",
+              "value": "={{$now}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        704,
+        496
+      ],
+      "id": "0e7f87f3-32fe-41f9-8aac-ce09058080df",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug",
+          "mode": "list",
+          "cachedResultName": "Cosmic_Daily_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 650109398,
+          "mode": "list",
+          "cachedResultName": "Delivery_Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit#gid=650109398"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "delivery_id",
+              "displayName": "delivery_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "apod_date",
+              "displayName": "apod_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "delivery_status",
+              "displayName": "delivery_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sent_at",
+              "displayName": "sent_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        352
+      ],
+      "id": "170db785-b1c7-4d9d-9218-6e5de9a861b0",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2g1WLYu4IDeRmNP2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body['Email Address'] }}",
+        "subject": "â˜• Welcome to SpaceChai â€“ Your Daily Dose of the Universe ðŸŒŒ",
+        "emailType": "text",
+        "message": "=Hi {{ $('Webhook').item.json.body['Full Name'] || \"Space Explorer\" }},\n\nWelcome to SpaceChai! ðŸš€\n\nWe're excited to have you on board.\n\nYour daily dose of the universe is coming soon! ðŸŒŒ\n\nEvery day, we'll bring you:\n\nðŸŒ  A fascinating astronomical image from NASA\nðŸ”­ The science and story behind the discovery\nðŸš€ Interesting insights about our universe\n\nAll delivered straight to your inbox.\n\nSo grab your chai, take a little break, and get ready to explore the cosmos!\n\nKeep looking up. âœ¨\n\nTeam SpaceChai â˜•\n\n----------------------------------------\nYou're receiving this email because you subscribed to SpaceChai.\n\nSpaceChai is an independent project and is not affiliated with NASA.\n\nA Little Space. A Lot of Wonder.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "f96596f4-95d9-463a-a5b9-ad3d03672f2a",
+      "name": "Send a message1",
+      "webhookId": "288db063-dec0-4288-9f36-34580d6a9a6c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8F72VwLBCFPV6QE2",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug",
+          "mode": "list",
+          "cachedResultName": "Cosmic_Daily_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "last_email_sent": "={{$now}}",
+            "email": "={{ $('Merge').item.json.email }}"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "subscriber_id",
+              "displayName": "subscriber_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "consent",
+              "displayName": "consent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submitted_at",
+              "displayName": "submitted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_email_sent",
+              "displayName": "last_email_sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        800,
+        240
+      ],
+      "id": "7165d4ba-d917-4ad0-8a73-3c8f3e69a8d1",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2g1WLYu4IDeRmNP2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        384,
+        304
+      ],
+      "id": "606ca84d-ee9f-4980-99ff-cc7014156eb7",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "b75ec84c-2940-4e4f-92ad-feb1924d4a5a",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "a4364a86-7946-4277-b39c-6c1d076acbd5",
+      "name": "Webhook",
+      "webhookId": "b75ec84c-2940-4e4f-92ad-feb1924d4a5a"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "1d78b04f-315d-425b-9a39-8b21bd6e79d5",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        48,
+        608
+      ],
+      "id": "0d55695c-a549-4e70-8f02-940bc1654df8",
+      "name": "unsubcribe",
+      "webhookId": "1d78b04f-315d-425b-9a39-8b21bd6e79d5"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug",
+          "mode": "list",
+          "cachedResultName": "Cosmic_Daily_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $json.body['Email Address'] }}",
+            "status": "Inactive"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "subscriber_id",
+              "displayName": "subscriber_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "consent",
+              "displayName": "consent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submitted_at",
+              "displayName": "submitted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_email_sent",
+              "displayName": "last_email_sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        608
+      ],
+      "id": "32af901b-75d3-4bdb-b3ea-52807d8ae936",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2g1WLYu4IDeRmNP2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug",
+          "mode": "list",
+          "cachedResultName": "Cosmic_Daily_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l0_OUNMkmPulsz4KVl_JGbUrRd5wleyKH1Soi4c2Dug/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "email",
+              "lookupValue": "={{ $json.body['Email Address'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "id": "43860195-8241-4da5-9291-12610a5077bc",
+      "name": "Get row(s) in sheet1",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2g1WLYu4IDeRmNP2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "78320d28-9847-4a6a-9c26-fb3b47e5f117",
+              "leftValue": "={{ $json.subscriber_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "5b412f9d-ec4c-4f23-882b-a8740c0f599c",
+      "name": "If"
+    }
+  ],
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking â€˜Execute workflowâ€™": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "unsubcribe": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "64b985e1-6531-4e95-af18-dbf5e7cb673d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b7112cf73d555b7b44b62c658782790e5574d71e745b0b67ffd3866828b9f66b"
+  },
+  "nodeGroups": [],
+  "id": "mSELplIYMpChSAYg",
+  "tags": []
+}
