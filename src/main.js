@@ -19,20 +19,7 @@ function initNavigation() {
   });
 }
 
-function initUnsubscribePlaceholder() {
-  const unsubLink = document.getElementById('unsubscribe-placeholder');
-  const statusEl = document.getElementById('form-status');
-  if (!unsubLink || !statusEl) return;
-
-  unsubLink.addEventListener('click', () => {
-    statusEl.className = 'form-status info';
-    statusEl.textContent =
-      'Unsubscribe management will be handled via the upcoming n8n email workflow.';
-  });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initSubscriptionForm();
-  initUnsubscribePlaceholder();
 });

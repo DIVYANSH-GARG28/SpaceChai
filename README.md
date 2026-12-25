@@ -1,62 +1,61 @@
-# SpaceChai ☕🚀
+# SpaceChai
 
 **A Little Space. A Lot of Wonder.**
 
-SpaceChai is a free daily NASA Astronomy Picture of the Day (APOD) email newsletter. Think of it as a daily chai break—instead of scrolling through the news, subscribers receive one extraordinary discovery from the universe, complete with space imagery and scientific explanations, delivered straight to their inbox.
+SpaceChai is a free daily NASA Astronomy Picture of the Day (APOD) newsletter. Subscribers receive one cosmic discovery, with imagery and a short explanation, in their inbox.
 
----
+## Site features
 
-## What SpaceChai Offers
+- Responsive landing page with a sample NASA APOD discovery.
+- Subscription form with name, email, and required consent.
+- Unsubscribe form at `unsubscribe.html`. The page is intentionally not linked from the public site and includes `noindex` metadata. Anyone with its URL can still open it.
+- n8n webhook requests sent as JSON from browser-side JavaScript.
 
-- **Daily Discovery**: A fresh astronomy discovery delivered to your inbox every day.
-- **NASA Imagery**: Curated cosmic photography from NASA's Astronomy Picture of the Day (APOD) collection.
-- **Learn Something New**: Accessible explanations of the science and stories behind nebulae, galaxies, and celestial phenomena.
-- **Completely Free**: Zero subscription fees—just pure cosmic curiosity.
+## Forms and webhooks
 
----
+The subscription and unsubscribe forms use separate n8n endpoints. The current URLs are n8n **test** webhook URLs; replace them with production webhook URLs when the workflows are ready.
 
-## How It Works
+| Form | Default endpoint | Payload |
+| --- | --- | --- |
+| Subscribe | `https://divyansh123.app.n8n.cloud/webhook-test/b75ec84c-2940-4e4f-92ad-feb1924d4a5a` | `Full Name`, `Email Address`, `Consent` (`Yes`/`No`), `Source`, `submittedAt`, `formMode` (`subscribe`) |
+| Unsubscribe | `https://divyansh123.app.n8n.cloud/webhook-test/1d78b04f-315d-425b-9a39-8b21bd6e79d5` | `Email Address`, `submittedAt`, `formMode` (`unsubscribe`) |
 
-1. **STEP 01 — Subscribe**: Enter your full name and email address, and confirm your consent to receive daily dispatches.
-2. **STEP 02 — We Discover**: Each day, NASA's Astronomy Picture of the Day surfaces a new cosmic phenomenon.
-3. **STEP 03 — Delivered to You**: SpaceChai delivers the imagery, title, and explanation directly to your inbox.
+Example subscription payload:
 
----
+```json
+{
+  "Full Name": "Subscriber Name",
+  "Email Address": "subscriber@example.com",
+  "Consent": "Yes",
+  "Source": "Website",
+  "submittedAt": "2026-12-25T14:00:00.000Z",
+  "formMode": "subscribe"
+}
+```
 
-## Frontend Architecture
+Example unsubscribe payload:
 
-The frontend is built with clean, modular, zero-dependency HTML, CSS, and ES Modules:
+```json
+{
+  "Email Address": "subscriber@example.com",
+  "submittedAt": "2026-12-25T14:00:00.000Z",
+  "formMode": "unsubscribe"
+}
+```
 
-- `index.html` — Single-page landing experience (Navbar, Hero, How It Works, Today's Cosmic Discovery, Subscription Form, About SpaceChai, Why SpaceChai, and Footer).
-- `styles.css` — Dark-mode cosmic design system (`#0b0c17`, `Barlow Condensed`, `Space Grotesk`, `Inter`) with responsive mobile support.
-- `src/subscription.js` — Isolated subscription form validation, duplicate-submit protection, and n8n webhook integration.
-- `src/main.js` — Mobile navigation, smooth scrolling, and UI initialization.
-- `.env.example` — Environment variable template for `VITE_N8N_WEBHOOK_URL`.
+Each form's HTML `action` is its default endpoint. The matching `VITE_N8N_*_WEBHOOK_URL` value or `window.__ENV__` setting can override that default. `.env.example` lists the current URLs; a plain static host does not load `.env` by itself, so configure these values through the build or host setup if those overrides are needed. No n8n workflow export is included yet.
 
----
+The browser reports success only when the webhook responds with a successful HTTP status. Make sure the n8n workflow is active and allows requests from the website origin. The current `/webhook-test/` endpoints may require the corresponding workflow to be listening in test mode.
 
-## Webhook Integration (n8n)
+## Project structure
 
-The subscription form is designed to connect to an external **n8n** workflow without coupling backend logic to the frontend:
-
-1. Copy `.env.example` to `.env` (or set the environment variable in your hosting provider):
-   ```env
-   VITE_N8N_WEBHOOK_URL=https://your-n8n-instance/webhook/spacechai-subscribe
-   ```
-2. On submission, the frontend sends a `POST` request with JSON payload:
-   ```json
-   {
-     "Full Name": "Subscriber Name",
-     "Email Address": "subscriber@example.com",
-     "Consent": true,
-     "Source": "Website",
-     "submittedAt": "2026-12-24T14:00:00.000Z",
-     "formMode": "subscribe"
-   }
-   ```
-3. If `VITE_N8N_WEBHOOK_URL` is not configured, the form safely displays a configuration notice instead of falsely reporting success.
-
----
+- `index.html` — public landing page and subscription form.
+- `unsubscribe.html` — unlinked unsubscribe page.
+- `styles.css` — responsive visual styles.
+- `src/main.js` — landing page navigation and initialization.
+- `src/subscription.js` — subscription validation, payload, and webhook request.
+- `src/unsubscribe.js` — unsubscribe validation, payload, and webhook request.
+- `.env.example` — optional webhook URL overrides.
 
 ## Attribution
 

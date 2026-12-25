@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Unsubscribe | SpaceChai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .unsubscribe-page { min-height: 100vh; display: grid; place-items: center; padding: 2rem; }
+    .unsubscribe-card { width: min(100%, 560px); padding: clamp(1.5rem, 5vw, 3rem); background: var(--bg-card); border: 1px solid var(--border-subtle); }
+    .unsubscribe-card h1 { margin: 0.5rem 0 1rem; font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1; }
+    .unsubscribe-card p { margin-bottom: 1.5rem; color: var(--text-muted); }
+    .unsubscribe-card .form-group { margin-bottom: 1rem; }
+    .unsubscribe-card .submit-btn { width: 100%; }
+    .back-link { display: inline-block; margin-top: 1.25rem; color: var(--text-muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <main class="unsubscribe-page">
+    <section class="unsubscribe-card" aria-labelledby="unsubscribe-title">
+      <span class="eyebrow">SPACECHAI EMAIL PREFERENCES</span>
+      <h1 id="unsubscribe-title">UNSUBSCRIBE</h1>
+      <p>Enter the email address that receives SpaceChai so we can remove it from the daily dispatch.</p>
+      <form
+        id="unsubscribe-form"
+        action="https://divyansh123.app.n8n.cloud/webhook-test/1d78b04f-315d-425b-9a39-8b21bd6e79d5"
+        method="post"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="unsubscribe-email" class="form-label">EMAIL ADDRESS</label>
+          <input type="email" id="unsubscribe-email" name="Email Address" class="form-input" placeholder="you@example.com" required autocomplete="email" />
+          <span class="field-error" id="unsubscribe-email-error" role="alert"></span>
+        </div>
+        <button type="submit" class="submit-btn" id="unsubscribe-submit">
+          <span class="btn-text">Unsubscribe</span>
+          <span class="btn-loader" aria-hidden="true"></span>
+        </button>
+        <div class="form-status" id="unsubscribe-status" role="status" aria-live="polite"></div>
+      </form>
+      <a class="back-link" href="index.html">Back to SpaceChai</a>
+    </section>
+  </main>
+  <script type="module" src="src/unsubscribe.js"></script>
+</body>
+</html>
